@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Bug</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f3f7;
+        }
+        .form-box {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.07);
+            margin-top: 30px;
+            margin: 40px auto;
+        }
+        .heading {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-box">
+        <h3 class="heading">Edit Bug</h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Bug Title</label>
+                <input type="text" class="form-control" name="title" value="{{ bug[1] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="4" required>{{ bug[2] }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select class="form-control" name="status">
+                    <option value="Open" {% if bug[3] == 'Open' %}selected{% endif %}>Open</option>
+                    <option value="In Progress" {% if bug[3] == 'In Progress' %}selected{% endif %}>In Progress</option>
+                    <option value="Closed" {% if bug[3] == 'Closed' %}selected{% endif %}>Closed</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Priority</label>
+                <select class="form-control" name="priority">
+                    <option value="Low" {% if bug[4] == 'Low' %}selected{% endif %}>Low</option>
+                    <option value="Medium" {% if bug[4] == 'Medium' %}selected{% endif %}>Medium</option>
+                    <option value="High" {% if bug[4] == 'High' %}selected{% endif %}>High</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Bug</button>
+            <a href="/bugs" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

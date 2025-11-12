@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f3f7;
+        }
+        .box {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+        }
+        .title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3 class="title">{{ bug[1] }}</h3>
+
+    <p><strong>Description:</strong><br>{{ bug[2] }}</p>
+
+    <p><strong>Status:</strong> {{ bug[3] }}</p>
+
+    <p><strong>Priority:</strong> {{ bug[4] }}</p>
+
+    <a href="/bugs" class="btn btn-secondary">Back</a>
+</div>
+
+</body>
+</html>
